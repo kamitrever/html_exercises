@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ES JURU TSS - Apply Now</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+            background: #f3f4f6;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .chat-message {
+            display: flex;
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message-user {
+            justify-content: flex-end;
+        }
+        .message-bot {
+            justify-content: flex-start;
+        }
+        .message-content {
+            max-width: 75%;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .message-user .message-content {
+            background: #4f46e5;
+            color: white;
+            border-bottom-right-radius: 2px;
+        }
+        .message-bot .message-content {
+            background: #d1d5db;
+            color: #1f2937;
+            border-bottom-left-radius: 2px;
+        }
+        .chat-input-area {
+            padding: 10px;
+            border-top: 1px solid #e5e7eb;
+            background: white;
+            display: flex;
+            gap: 6px;
+        }
+        .chat-input-area input {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+        }
+        .chat-input-area input:focus {
+            ring: 2px;
+            ring-color: #4f46e5;
+            border-color: #4f46e5;
+        }
+        .chat-input-area button {
+            padding: 8px 12px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+        }
+        .chat-input-area button:hover {
+            background: #4338ca;
+        }
+        .chat-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+            font-size: 24px;
+            z-index: 40;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chat-toggle:hover {
+            background: #4338ca;
+            transform: scale(1.05);
+        }
+        .chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            width: 320px;
+            height: 400px;
+            z-index: 50;
+            display: none;
+            border-radius: 12px;
+            box-shadow: 0 5px 40px rgba(0,0,0,0.16);
+            flex-direction: column;
+            overflow: hidden;
+            background: white;
+        }
+        .chat-window.active {
+            display: flex;
+        }
+        .chat-header {
+            background: #4f46e5;
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-header h3 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        @media (max-width: 640px) {
+            .chat-window {
+                width: calc(100vw - 32px);
+                bottom: 80px;
+                right: 16px;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-gray-50">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <a href="index.html" class="text-2xl font-bold text-indigo-700 hover:text-indigo-900 transition duration-300">
+                ES JURU TSS
+            </a>
+            <div class="flex items-center space-x-3">
+                <select id="language-switcher-header" class="bg-gray-100 text-gray-700 px-3 py-2 rounded-lg font-medium cursor-pointer">
+                    <option value="en">English (EN)</option>
+                    <option value="fr">Français (FR)</option>
+                    <option value="rw">Kinyarwanda (RW)</option>
+                </select>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="about.html" class="text-gray-600 hover:text-indigo-700 transition duration-300" data-i18n="nav-about">About Us</a>
+                <a href="academics.html" class="text-gray-600 hover:text-indigo-700 transition duration-300" data-i18n="nav-academics">Academics</a>
+                <a href="tour.html" class="text-gray-600 hover:text-indigo-700 transition duration-300" data-i18n="nav-tour">Take a Tour</a>
+            </div>
+             <div class="hidden md:flex items-center space-x-3">
+                 <a href="login.html" class="text-gray-600 hover:text-indigo-700 transition duration-300 px-3 py-2 rounded-lg font-medium" data-i18n="nav-login">Login</a>
+                 <a href="admissions.html" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition duration-300 shadow-md" data-i18n="nav-apply">Apply Now</a>
+            </div>
+            </nav>
+    </header>
+
+    <section class="bg-indigo-700 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-extrabold mb-3" data-i18n="hero-title">Application for Enrollment</h1>
+            <p class="text-xl max-w-4xl mx-auto opacity-90" data-i18n="hero-sub">
+                The application window for the <strong data-i18n="hero-year">2026 Academic Year</strong> is currently <strong data-i18n="hero-open">OPEN</strong>. Please complete all required steps below.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-12" data-i18n="process-title">Our 4-Step Admissions Process</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-6xl mx-auto text-center">
+                
+                <div class="p-6 bg-indigo-50 rounded-xl shadow-lg border-t-4 border-indigo-600">
+                    <div class="text-4xl font-extrabold text-indigo-600 mb-2">1</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2" data-i18n="step1-title">Research & Inquiry</h3>
+                    <p class="text-gray-600" data-i18n="step1-desc">Review our academics and visit the campus (optional).</p>
+                </div>
+
+                <div class="p-6 bg-indigo-50 rounded-xl shadow-lg border-t-4 border-indigo-600">
+                    <div class="text-4xl font-extrabold text-indigo-600 mb-2">2</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2" data-i18n="step2-title">Submit Application</h3>
+                    <p class="text-gray-600" data-i18n="step2-desc">Complete the form below and upload all required documents.</p>
+                </div>
+
+                <div class="p-6 bg-indigo-50 rounded-xl shadow-lg border-t-4 border-indigo-600">
+                    <div class="text-4xl font-extrabold text-indigo-600 mb-2">3</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2" data-i18n="step3-title">Assessment & Interview</h3>
+                    <p class="text-gray-600" data-i18n="step3-desc">Selected candidates will be invited for a brief assessment.</p>
+                </div>
+                
+                <div class="p-6 bg-indigo-50 rounded-xl shadow-lg border-t-4 border-indigo-600">
+                    <div class="text-4xl font-extrabold text-indigo-600 mb-2">4</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2" data-i18n="step4-title">Enrollment & Offer</h3>
+                    <p class="text-gray-600" data-i18n="step4-desc">Successful candidates receive an offer letter and secure their place.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <hr class="border-gray-300 my-10 container mx-auto">
+
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-10" data-i18n="form-title">Online Application Form</h2>
+            
+            <form id="admissions-form" action="/submit_application" method="POST" enctype="multipart/form-data" 
+                class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-2xl">
+                
+                <fieldset class="mb-8 p-6 border border-gray-200 rounded-lg">
+                    <legend class="text-2xl font-semibold text-indigo-700 px-2" data-i18n="legend-enrollment">Enrollment Details</legend>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                        <div>
+                            <label for="grade" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="label-grade">Applying for Grade</label>
+                            <select id="grade" name="grade" required class="w-full p-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="" disabled selected>-- Select Grade --</option>
+                                <option value="1">S1</option>
+                                <option value="2">S2 </option>
+                                <option value="3">S3</option>
+                                <option value="4">S4 MS2</option>
+                                <option value="5">L3 CSA</option>
+                                <option value="6">L3 BDC</option>
+                                <option value="7">L3 ELC</option>
+                                <option value="8">S5 MCE</option>
+                                <option value="9">S5 MEG</option>
+                                <option value="10">L4 BDC</option>
+                                <option value="11">L4 ELC</option>
+                                <option value="12">S6 MCE</option>
+                                <option value="13">S6 MEG</option>
+                                <option value="14">L5 BDC</option>
+                                <option value="15">L5 ELC</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="year" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="label-year">Intended Start Year</label>
+                            <input type="number" id="year" name="year" value="2026" required min="2026" 
+                                class="w-full p-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="mb-8 p-6 border border-gray-200 rounded-lg">
+                    <legend class="text-2xl font-semibold text-indigo-700 px-2" data-i18n="legend-student">Student Information</legend>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                        <input type="text" placeholder="First Name" name="student_first_name" data-i18n-placeholder="placeholder-first-name" required class="p-2 border border-gray-300 rounded-md">
+                        <input type="text" placeholder="Last Name" name="student_last_name" data-i18n-placeholder="placeholder-last-name" required class="p-2 border border-gray-300 rounded-md">
+                        
+                        <input type="date" name="dob" required class="p-2 border border-gray-300 rounded-md text-gray-500" data-i18n-placeholder="placeholder-dob">
+                        <input type="text" placeholder="Nationality" name="nationality" data-i18n-placeholder="placeholder-nationality" required class="p-2 border border-gray-300 rounded-md">
+                        
+                        <div>
+                            <label for="gender" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="label-gender">Gender</label>
+                            <select id="gender" name="gender" required class="w-full p-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="" disabled selected>-- Select --</option>
+                                <option value="male" data-i18n="opt-male">Male</option>
+                                <option value="female" data-i18n="opt-female">Female</option>
+                                <option value="other" data-i18n="opt-other">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+                
+                <fieldset class="mb-8 p-6 border border-gray-200 rounded-lg">
+                    <legend class="text-2xl font-semibold text-indigo-700 px-2">Parent/Guardian Contact</legend>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                        <input type="text" placeholder="Parent Full Name" name="parent_name" required class="p-2 border border-gray-300 rounded-md">
+                        <input type="email" placeholder="Email Address" name="parent_email" required class="p-2 border border-gray-300 rounded-md">
+                        
+                        <input type="tel" placeholder="Phone Number (e.g., +250 788...)" name="parent_phone" required class="p-2 border border-gray-300 rounded-md">
+                        <input type="text" placeholder="Residential Address" name="parent_address" required class="p-2 border border-gray-300 rounded-md">
+                    </div>
+                </fieldset>
+
+                <fieldset class="mb-8 p-6 border border-gray-200 rounded-lg bg-indigo-50">
+                    <legend class="text-2xl font-semibold text-indigo-700 px-2" data-i18n="legend-docs">Required Documents (PDF or JPEG)</legend>
+                    <div class="space-y-4 mt-4">
+                        <div>
+                            <label for="report_card" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="label-report">Previous School Report Card (Latest)</label>
+                            <input type="file" id="report_card" name="report_card" accept=".pdf,.jpg,.jpeg" required class="w-full p-2 border border-gray-300 rounded-md bg-white">
+                        </div>
+                        <div>
+                            <label for="birth_cert" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="label-birth">Student Birth Certificate Copy</label>
+                            <input type="file" id="birth_cert" name="birth_cert" accept=".pdf,.jpg,.jpeg" required class="w-full p-2 border border-gray-300 rounded-md bg-white">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="text-center mt-8">
+                    <button type="submit"
+                        class="px-10 py-3 bg-indigo-600 text-white text-xl font-bold rounded-full hover:bg-indigo-700 transition duration-300 shadow-lg" data-i18n="btn-submit">
+                        Submit Application
+                    </button>
+                            <p class="text-sm text-gray-500 mt-3" data-i18n="note-confirm">You will receive an email confirmation within 24 hours.</p>
+                </div>
+            </form>
+            
+        </div>
+    </section>
+
+
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-4 py-8 text-center">
+            <p data-i18n="footer-text">&copy; 2026 ES JURU TSS. All Rights Reserved. | <a href="#" class="text-indigo-400 hover:text-indigo-200" data-i18n="footer-privacy">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <!-- AI Assistant Chatbot -->
+    <button id="chatToggle" class="chat-toggle" title="Chat with our AI Assistant">
+        <i class="fas fa-robot text-2xl"></i>
+    </button>
+    
+    <div id="chatWindow" class="chat-window">
+        <div class="chat-header">
+            <span class="font-semibold">ES JURU AI Assistant</span>
+            <button id="closeChat" class="text-white hover:text-gray-200 focus:outline-none">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Ask a question...">
+            <button id="sendBtn" class="focus:outline-none">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="ai-assistant.js"></script>
+    <script>
+        // Initialize AI Assistant for this page
+        function initializeAIAssistant() {
+            const chatToggle = document.getElementById('chatToggle');
+            const chatWindow = document.getElementById('chatWindow');
+            const closeChat = document.getElementById('closeChat');
+            const chatMessages = document.getElementById('chatMessages');
+            const chatInput = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('sendBtn');
+
+            if (!chatToggle) return;
+
+            // Wait for aiAssistant to be available
+            function setupChat() {
+                if (typeof aiAssistant === 'undefined') {
+                    setTimeout(setupChat, 100);
+                    return;
+                }
+
+                // Toggle chat window
+                chatToggle.addEventListener('click', () => {
+                    chatWindow.classList.toggle('active');
+                    if (chatWindow.classList.contains('active') && chatMessages.children.length === 0) {
+                        addBotMessage('Hello! I\'m your ES JURU TSS AI Assistant. How can I help you today?');
+                    }
+                });
+
+                closeChat.addEventListener('click', () => {
+                    chatWindow.classList.remove('active');
+                });
+
+                // Send message
+                sendBtn.addEventListener('click', sendMessage);
+                chatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        sendMessage();
+                    }
+                });
+
+                function sendMessage() {
+                    const message = chatInput.value.trim();
+                    if (!message) return;
+
+                    addUserMessage(message);
+                    chatInput.value = '';
+
+                    // Get AI response
+                    setTimeout(() => {
+                        const response = aiAssistant.getResponse(message);
+                        addBotMessage(response);
+                    }, 500);
+                }
+
+                function addUserMessage(text) {
+                    const msgDiv = document.createElement('div');
+                    msgDiv.className = 'chat-message message-user';
+                    msgDiv.innerHTML = `<div class="message-content">${escapeHtml(text)}</div>`;
+                    chatMessages.appendChild(msgDiv);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }
+
+                function addBotMessage(text) {
+                    const msgDiv = document.createElement('div');
+                    msgDiv.className = 'chat-message message-bot';
+                    msgDiv.innerHTML = `<div class="message-content">${text.replace(/\n/g, '<br>')}</div>`;
+                    chatMessages.appendChild(msgDiv);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }
+
+                function escapeHtml(text) {
+                    const div = document.createElement('div');
+                    div.textContent = text;
+                    return div.innerHTML;
+                }
+            }
+
+            setupChat();
+        }
+
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeAIAssistant);
+        } else {
+            initializeAIAssistant();
+        }
+    </script>
+    <script>
+        // Translations and language handling for admissions page
+        const langSelector = document.getElementById('language-switcher-header');
+
+        const translations = {
+            'en': {
+                'title': 'ES JURU TSS - Apply Now',
+                'nav-about': 'About Us', 'nav-academics': 'Academics', 'nav-tour': 'Take a Tour', 'nav-login': 'Login', 'nav-apply': 'Apply Now',
+                'hero-title': 'Application for Enrollment', 'hero-sub': 'The application window for the', 'hero-year': '2026 Academic Year', 'hero-open': 'OPEN',
+                'process-title': 'Our 4-Step Admissions Process',
+                'step1-title': 'Research & Inquiry', 'step1-desc': 'Review our academics and visit the campus (optional).',
+                'step2-title': 'Submit Application', 'step2-desc': 'Complete the form below and upload all required documents.',
+                'step3-title': 'Assessment & Interview', 'step3-desc': 'Selected candidates will be invited for a brief assessment.',
+                'step4-title': 'Enrollment & Offer', 'step4-desc': 'Successful candidates receive an offer letter and secure their place.',
+                'form-title': 'Online Application Form', 'legend-enrollment': 'Enrollment Details', 'label-grade': 'Applying for Grade', 'label-year': 'Intended Start Year',
+                'legend-student': 'Student Information', 'placeholder-first-name': 'First Name', 'placeholder-last-name': 'Last Name', 'placeholder-nationality': 'Nationality',
+                'label-gender': 'Gender', 'opt-male': 'Male', 'opt-female': 'Female', 'opt-other': 'Prefer not to say',
+                'legend-parent': 'Parent/Guardian Contact', 'legend-docs': 'Required Documents (PDF or JPEG)', 'label-report': 'Previous School Report Card (Latest)', 'label-birth': 'Student Birth Certificate Copy',
+                'btn-submit': 'Submit Application', 'note-confirm': 'You will receive an email confirmation within 24 hours.',
+                'footer-text': '© 2026 ES JURU TSS. All Rights Reserved. |', 'footer-privacy': 'Privacy Policy'
+            },
+            'fr': {
+                'title': 'ES JURU TSS - Postuler',
+                'nav-about': 'À propos', 'nav-academics': 'Académiques', 'nav-tour': 'Visite', 'nav-login': 'Connexion', 'nav-apply': 'Postuler',
+                'hero-title': 'Candidature', 'hero-sub': 'La période de candidature pour', 'hero-year': 'l\'année scolaire 2026', 'hero-open': 'OUVERTE',
+                'process-title': 'Notre processus d\'admission en 4 étapes',
+                'step1-title': 'Recherche & Renseignements', 'step1-desc': 'Consultez nos programmes et visitez le campus (facultatif).',
+                'step2-title': 'Soumettre la candidature', 'step2-desc': 'Remplissez le formulaire ci-dessous et téléversez les documents requis.',
+                'step3-title': 'Évaluation & Entretien', 'step3-desc': 'Les candidats sélectionnés seront invités à une brève évaluation.',
+                'step4-title': 'Inscription & Offre', 'step4-desc': 'Les candidats retenus recevront une lettre d\'offre et valideront leur place.',
+                'form-title': 'Formulaire de candidature en ligne', 'legend-enrollment': 'Détails d\'inscription', 'label-grade': 'Postuler pour la classe', 'label-year': 'Année de début prévue',
+                'legend-student': 'Informations sur l\'étudiant', 'placeholder-first-name': 'Prénom', 'placeholder-last-name': 'Nom', 'placeholder-nationality': 'Nationalité',
+                'label-gender': 'Sexe', 'opt-male': 'Homme', 'opt-female': 'Femme', 'opt-other': 'Préfère ne pas dire',
+                'legend-parent': 'Contact Parent/Tuteur', 'legend-docs': 'Documents requis (PDF ou JPEG)', 'label-report': 'Relevé de notes précédent (le plus récent)', 'label-birth': 'Copie de l\'acte de naissance',
+                'btn-submit': 'Soumettre la candidature', 'note-confirm': 'Vous recevrez une confirmation par e-mail sous 24 heures.',
+                'footer-text': '© 2026 ES JURU TSS. Tous droits réservés. |', 'footer-privacy': 'Politique de confidentialité'
+            },
+            'rw': {
+                'title': 'ES JURU TSS - Gusaba',
+                'nav-about': 'Ibyerekeye', 'nav-academics': 'Amashuri', 'nav-tour': 'Sura Campus', 'nav-login': 'Injira', 'nav-apply': 'Saba Ubu',
+                'hero-title': 'Gusaba kwiyandikisha', 'hero-sub': 'Igihe cyo gusaba ku', 'hero-year': 'mwaka w\'amasomo 2026', 'hero-open': 'FUNGURIWE',
+                'process-title': 'Intambwe 4 zo Kwakira Abanyeshuri',
+                'step1-title': 'Gushakisha & Kubaza', 'step1-desc': 'Sura amasomo yacu kandi usure ishuri (bihari ku bushake).',
+                'step2-title': 'Ohereza Icyifuzo', 'step2-desc': 'uzuza ifishi yo gusaba hasi kandi uzamure inyandiko zisabwa.',
+                'step3-title': 'Isuzuma & Ikiganiro', 'step3-desc': 'Abakandida bahiswemo bazatumirwa mu isuzuma rito.',
+                'step4-title': 'Kwiyandikisha & Itangazo', 'step4-desc': 'Abatsinze bazahabwa ibaruwa y\'itangwa kandi bemerewe umwanya.',
+                'form-title': 'Ifishi yo Gusaba kuri Interineti', 'legend-enrollment': 'Ibisobanuro by\'iyandikwa', 'label-grade': 'Kwiyandikisha ku mwaka', 'label-year': 'Umwaka utangiye',
+                'legend-student': 'Amakuru y\'Umwana', 'placeholder-first-name': 'Izina rya Mbere', 'placeholder-last-name': 'Izina rya Nyuma', 'placeholder-nationality': 'Ubwenegihugu',
+                'label-gender': 'Igitsina', 'opt-male': 'Gabo', 'opt-female': 'Gore', 'opt-other': 'Ntabwo nshaka kuvuga',
+                'legend-parent': 'Aho Bakuru/Abarinzi Bashobora Kuboneka', 'legend-docs': 'Inyandiko zisabwa (PDF cyangwa JPEG)', 'label-report': 'Indangamanota y\'ishuri ryahise (ya vuba)', 'label-birth': 'Icyemezo cy\'ivuka',
+                'btn-submit': 'Ohereza Icyifuzo', 'note-confirm': 'Uzabona ubutumwa bwo kwemeza mu masaha 24.',
+                'footer-text': '© 2026 ES JURU TSS. Uburenganzira bwose burabitswe. |', 'footer-privacy': 'Politiki y\'ibanga'
+            }
+        };
+
+        function updateContent(lang) {
+            lang = lang || (function(){ try { return localStorage.getItem('user-lang'); } catch(e){return 'en';} })() || 'en';
+            const map = translations[lang] || translations['en'];
+            document.title = map.title;
+
+            // elements text
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (map[key]) el.textContent = map[key];
+            });
+
+            // placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(inp => {
+                const key = inp.getAttribute('data-i18n-placeholder');
+                if (map[key]) inp.placeholder = map[key];
+            });
+
+            // select options which use data-i18n attribute
+            document.querySelectorAll('option[data-i18n]').forEach(opt => {
+                const key = opt.getAttribute('data-i18n');
+                if (map[key]) opt.textContent = map[key];
+            });
+
+            // update chat placeholder separately
+            const chatInput = document.getElementById('chatInput') || document.getElementById('chat-input');
+            if (chatInput) {
+                if (lang === 'fr') chatInput.placeholder = 'Posez une question...';
+                else if (lang === 'rw') chatInput.placeholder = 'Baza ikibazo...';
+                else chatInput.placeholder = 'Ask me anything about ES JURU TSS...';
+            }
+
+            // update ai assistant language
+            try { localStorage.setItem('user-lang', lang); } catch(e){}
+            document.documentElement.setAttribute('lang', lang);
+            if (typeof aiAssistant !== 'undefined' && aiAssistant) {
+                aiAssistant.currentLanguage = aiAssistant.detectLanguage();
+            }
+        }
+
+        // set up language selector
+        if (langSelector) {
+            const stored = (function(){ try { return localStorage.getItem('user-lang'); } catch(e){return null;} })() || document.documentElement.getAttribute('lang') || 'en';
+            langSelector.value = stored;
+            updateContent(stored);
+            langSelector.addEventListener('change', (e) => updateContent(e.target.value));
+        } else {
+            updateContent();
+        }
+    </script>
+
+</body>
+</html>

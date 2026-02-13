@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="contact-title">Contact Us - ES JURU TSS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans antialiased bg-gray-50">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <a href="index.html" class="text-2xl font-bold text-indigo-700 hover:text-indigo-900 transition duration-300">
+                ES JURU TSS
+            </a>
+
+            <div class="flex items-center space-x-3">
+                <select id="language-switcher-header" class="bg-gray-100 text-gray-700 px-3 py-2 rounded-lg font-medium cursor-pointer">
+                    <option value="en">English (EN)</option>
+                    <option value="fr">Français (FR)</option>
+                    <option value="rw">Kinyarwanda (RW)</option>
+                </select>
+            </div>
+
+            <div class="hidden md:flex space-x-6">
+                <a href="about.html" class="text-gray-600 hover:text-indigo-700 transition duration-300" data-i18n="nav-about">About Us</a>
+                <a href="academics.html" class="text-gray-600 hover:text-indigo-700 transition duration-300" data-i18n="nav-academics">Academics</a>
+                <a href="admissions.html" class="text-gray-600 hover:text-indigo-700 transition duration-300" data-i18n="nav-admissions">Admissions</a>
+                <a href="contact.html" class="text-gray-600 hover:text-indigo-700 transition duration-300" data-i18n="nav-contact">Contact</a>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-3">
+                <a href="login.html" class="text-gray-600 hover:text-indigo-700 transition duration-300 px-3 py-2 rounded-lg font-medium" data-i18n="nav-login">
+                    Login
+                </a>
+                <a href="admissions.html" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition duration-300 shadow-md" data-i18n="nav-apply">
+                    Apply Now
+                </a>
+            </div>
+
+            <button id="menu-toggle" class="md:hidden text-gray-600 hover:text-indigo-700 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <a href="about.html" class="block py-2 px-4 text-gray-700 hover:bg-gray-50" data-i18n="nav-about">About Us</a>
+            <a href="academics.html" class="block py-2 px-4 text-gray-700 hover:bg-gray-50" data-i18n="nav-academics">Academics</a>
+            <a href="admissions.html" class="block py-2 px-4 text-gray-700 hover:bg-gray-50" data-i18n="nav-admissions">Admissions</a>
+            <a href="contact.html" class="block py-2 px-4 text-gray-700 hover:bg-gray-50" data-i18n="nav-contact">Contact</a>
+            <a href="login.html" class="block py-2 px-4 text-gray-700 hover:bg-gray-50 border-t border-gray-100" data-i18n="nav-login">Login</a>
+            <a href="admissions.html" class="block py-3 text-center bg-indigo-500 text-white hover:bg-indigo-600" data-i18n="nav-apply">Apply Now</a>
+        </div>
+    </header>
+    <main class="py-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-6" data-i18n="contact-heading">Get in Touch</h1>
+            
+            <p class="text-xl text-gray-700 mb-10" data-i18n="contact-intro">
+                We are happy to answer any questions you may have about admissions, academics, or partnerships.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-6" data-i18n="form-title">Send us a Message</h2>
+                    <form action="#" method="POST" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700" data-i18n="form-name">Full Name</label>
+                            <input type="text" id="name" name="name" required class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700" data-i18n="form-email">Email Address</label>
+                            <input type="email" id="email" name="email" required class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700" data-i18n="form-subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700" data-i18n="form-message">Message</label>
+                            <textarea id="message" name="message" rows="4" required class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white p-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300" data-i18n="form-send-btn">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <div class="space-y-6">
+                    
+                    <div class="p-6 bg-white rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold text-indigo-700 mb-3" data-i18n="info-head">Headteacher's Office</h3>
+                        <p class="text-gray-600"><span class="font-medium" data-i18n="info-phone">Phone:</span> +250 788 XXX XXX</p>
+                        <p class="text-gray-600"><span class="font-medium" data-i18n="info-email-general">Email:</span> headteacher@esjuru.ac.rw</p>
+                    </div>
+
+                    <div class="p-6 bg-white rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold text-indigo-700 mb-3" data-i18n="info-admissions">Admissions Inquiries</h3>
+                        <p class="text-gray-600"><span class="font-medium" data-i18n="info-phone">Phone:</span> +250 788 YYY YYY</p>
+                        <p class="text-gray-600"><span class="font-medium" data-i18n="info-email-admissions">Email:</span> admissions@esjuru.ac.rw</p>
+                    </div>
+
+                    <div class="p-6 bg-white rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold text-indigo-700 mb-3" data-i18n="info-address">Physical Address & Hours</h3>
+                        <p class="text-gray-600" data-i18n="info-address-line1">Bugesera District, Eastern Province, Rwanda</p>
+                        <p class="text-gray-600 mb-4" data-i18n="info-address-line2">Near Juru Sector Office</p>
+                        
+                        <h4 class="font-semibold text-gray-800 mt-4" data-i18n="info-hours-title">Office Hours:</h4>
+                        <p class="text-gray-600 text-sm" data-i18n="info-hours-week">Monday – Friday: 8:00 AM – 5:00 PM</p>
+                        <p class="text-gray-600 text-sm" data-i18n="info-hours-sat">Saturday: 9:00 AM – 12:00 PM (Appointments only)</p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <section class="mt-16 pt-8 border-t border-gray-200">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-8" data-i18n="location-title">Find Us on the Map</h2>
+                
+                <div class="relative overflow-hidden h-96 w-full rounded-xl shadow-xl">
+                    <iframe 
+                        src="[PASTE_YOUR_REAL_GOOGLE_MAPS_EMBED_URL_HERE]" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        class="absolute top-0 left-0 w-full h-full bg-gray-200 flex items-center justify-center text-gray-600">
+                        Map Placeholder - Please embed your Google Maps code.
+                    </iframe>
+                </div>
+
+                <div class="text-center mt-6">
+                    <a href="https://maps.google.com/?q=Bugesera+District,+Eastern+Province,+Rwanda"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center bg-indigo-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-indigo-700 transition duration-300"
+                        data-i18n="btn-directions">
+                        <i class="fas fa-location-arrow mr-2"></i> Open Directions in Google Maps
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-4 py-8 text-center">
+            <p data-i18n="footer-copyright">© 2025 ES JURU TSS. All Rights Reserved. | <a href="#" class="text-indigo-400 hover:text-indigo-200" data-i18n="footer-privacy">Privacy Policy</a></p>
+            
+            <div class="mt-4 space-x-4">
+                <a href="#" class="text-indigo-400 hover:text-white transition duration-300">
+                    <i class="fab fa-facebook-f text-xl"></i>
+                </a>
+                <a href="#" class="text-indigo-400 hover:text-white transition duration-300">
+                    <i class="fab fa-twitter text-xl"></i>
+                </a>
+                <a href="#" class="text-indigo-400 hover:text-white transition duration-300">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const translations = {
+            'en': {
+                'nav-about': 'About Us', 'nav-academics': 'Academics', 'nav-admissions': 'Admissions', 'nav-contact': 'Contact',
+                'nav-tour': 'Take a Tour', 'nav-login': 'Login', 'nav-apply': 'Apply Now',
+                'hero-title': 'NURTURING COMPETENCES', 'hero-subtitle': 'ES JURU TSS offers a holistic curriculum designed for success in the 21st century. Discover your child\'s potential.',
+                'btn-enroll': 'Enroll Today',
+                'process-title': 'Important Updates & Features',
+                'step1-title': 'Academic Calendar', 'step1-text': 'View upcoming term dates, holidays, and examination schedules. **Updated for 2026**.',
+                'step2-title': 'Admissions Open', 'step2-text': 'The application window for the 2026 academic year is now open. Limited spaces available.',
+                'step3-title': 'Staff Directory', 'step3-text': 'Find contact details for the Headteacher, faculty, and administrative offices quickly.',
+                'location-title': 'Find Us on the Map', 'btn-directions': 'Open Directions in Google Maps',
+                'footer-copyright': '© 2025 ES JURU TSS. All Rights Reserved. | Privacy Policy', 'footer-privacy': 'Privacy Policy',
+                
+                // CONTACT PAGE KEYS (ENGLISH)
+                'contact-title': 'Contact Us - ES JURU TSS',
+                'contact-heading': 'Get in Touch',
+                'contact-intro': 'We are happy to answer any questions you may have about admissions, academics, or partnerships.',
+                'form-title': 'Send us a Message',
+                'form-name': 'Full Name',
+                'form-email': 'Email Address',
+                'form-subject': 'Subject',
+                'form-message': 'Message',
+                'form-send-btn': 'Send Message',
+                'info-head': 'Headteacher\'s Office',
+                'info-admissions': 'Admissions Inquiries',
+                'info-address': 'Physical Address & Hours',
+                'info-phone': 'Phone:',
+                'info-email-general': 'Email:',
+                'info-email-admissions': 'Email:',
+                'info-address-line1': 'Bugesera District, Eastern Province, Rwanda',
+                'info-address-line2': 'Near Juru Sector Office',
+                'info-hours-title': 'Office Hours:',
+                'info-hours-week': 'Monday – Friday: 8:00 AM – 5:00 PM',
+                'info-hours-sat': 'Saturday: 9:00 AM – 12:00 PM (Appointments only)'
+            },
+            'fr': {
+                'nav-about': 'À Propos', 'nav-academics': 'Académiques', 'nav-admissions': 'Admissions', 'nav-contact': 'Contact',
+                'nav-tour': 'Faire une Visite', 'nav-login': 'Connexion', 'nav-apply': 'Postuler Maintenant',
+                'hero-title': 'DÉVELOPPER LES COMPÉTENCES', 'hero-subtitle': 'ES JURU TSS propose un curriculum holistique conçu pour le succès au 21e siècle. Découvrez le potentiel de votre enfant.',
+                'btn-enroll': 'S\'inscrire Aujourd\'hui',
+                'process-title': 'Mises à Jour et Fonctionnalités Importantes',
+                'step1-title': 'Calendrier Académique', 'step1-text': 'Consultez les dates de trimestre, les vacances et les horaires d\'examen à venir. **Mis à jour pour 2026**.',
+                'step2-title': 'Admissions Ouvertes', 'step2-text': 'La période de candidature pour l\'année académique 2026 est maintenant ouverte. Places limitées disponibles.',
+                'step3-title': 'Annuaire du Personnel', 'step3-text': 'Trouvez rapidement les coordonnées du directeur, du corps professoral et des bureaux administratifs.',
+                'location-title': 'Retrouvez-nous sur la Carte', 'btn-directions': 'Ouvrir les Itinéraires dans Google Maps',
+                'footer-copyright': '© 2025 ES JURU TSS. Tous droits réservés. | Politique de Confidentialité', 'footer-privacy': 'Politique de Confidentialité',
+
+                // CONTACT PAGE KEYS (FRENCH)
+                'contact-title': 'Contactez-nous - ES JURU TSS',
+                'contact-heading': 'Entrez en Contact',
+                'contact-intro': 'Nous serons heureux de répondre à toutes vos questions concernant les admissions, les études ou les partenariats.',
+                'form-title': 'Envoyez-nous un Message',
+                'form-name': 'Nom Complet',
+                'form-email': 'Adresse E-mail',
+                'form-subject': 'Sujet',
+                'form-message': 'Message',
+                'form-send-btn': 'Envoyer le Message',
+                'info-head': 'Bureau du Directeur',
+                'info-admissions': 'Demandes d\'Admission',
+                'info-address': 'Adresse Physique et Horaires',
+                'info-phone': 'Téléphone:',
+                'info-email-general': 'E-mail:',
+                'info-email-admissions': 'E-mail:',
+                'info-address-line1': 'District de Bugesera, Province de l\'Est, Rwanda',
+                'info-address-line2': 'Près du Bureau du Secteur Juru',
+                'info-hours-title': 'Heures de Bureau:',
+                'info-hours-week': 'Lundi – Vendredi: 8h00 – 17h00',
+                'info-hours-sat': 'Samedi: 9h00 – 12h00 (Sur rendez-vous uniquement)'
+            },
+            'rw': {
+                'nav-about': 'Ibyerekeye', 'nav-academics': 'Amashami', 'nav-admissions': 'Kwiyandikisha', 'nav-contact': 'Twandikire',
+                'nav-tour': 'Sura Ishuri', 'nav-login': 'Injira', 'nav-apply': 'Saba Ubu',
+                'hero-title': 'KUREMA UBUHANGA', 'hero-subtitle': 'ES JURU TSS itanga amasomo yuje ubuhanga agamije gutsinda mu kinyejana cya 21. Vumbura ubushobozi bw\'umwana wawe.',
+                'btn-enroll': 'Iyandikishe Uyu Munsi',
+                'process-title': 'Amakuru Mashya n\'Ibikorwa By\'ingenzi',
+                'step1-title': 'Ingengabihe y\'Amasomo', 'step1-text': 'Reba igihembwe gitaha, iminsi mikuru, n\'ingengabihe y\'ibizamini. **Ibyavuguruwe 2026**.',
+                'step2-title': 'Kwiyandikisha Byatangiye', 'step2-text': 'Igihe cyo gusaba kwinjira mu mwaka w\'amashuri wa 2026 cyaratangiye. Imyanya ni mike.',
+                'step3-title': 'Urutonde rw\'Abakozi', 'step3-text': 'Shakisha amakuru y\'umuyobozi, abarimu, n\'abayobozi b\'ibiro byihuse.',
+                'location-title': 'Dushakire Ku Ikarita', 'btn-directions': 'Fungura Imiyoboro muri Google Maps',
+                'footer-copyright': '© 2025 ES JURU TSS. Uburenganzira bwose burabitswe. | Politiki y\'ibanga', 'footer-privacy': 'Politiki y\'ibanga',
+
+                // CONTACT PAGE KEYS (KINYARWANDA)
+                'contact-title': 'Twandikire - ES JURU TSS',
+                'contact-heading': 'Tuvugishe',
+                'contact-intro': 'Twiteguye kugusubiza ku bibazo byose bijyanye no kwiyandikisha, amasomo, cyangwa ubufatanye.',
+                'form-title': 'Ohereza Ubutumwa',
+                'form-name': 'Amazina Yuzuye',
+                'form-email': 'Aderesi ya Email',
+                'form-subject': 'Icyo Mushaka',
+                'form-message': 'Ubutumwa',
+                'form-send-btn': 'Ohereza Ubutumwa',
+                'info-head': 'Ibiro by\'Umuyobozi',
+                'info-admissions': 'Ibibazo byo Kwiyandikisha',
+                'info-address': 'Aderesi n\'Amasaha yo Gukora',
+                'info-phone': 'Telefoni:',
+                'info-email-general': 'Email:',
+                'info-email-admissions': 'Email:',
+                'info-address-line1': 'Akarere ka Bugesera, Intara y\'Iburasirazuba, Rwanda',
+                'info-address-line2': 'Haafi y\'Ibiro bya Juru',
+                'info-hours-title': 'Amasaha yo Gukora:',
+                'info-hours-week': 'Kuwa Mbere – Kuwa Gatanu: 8h00 – 17h00',
+                'info-hours-sat': 'Kuwa Gatandatu: 9h00 – 12h00 (Urasabwe Guhamagara Mbere)'
+            }
+        };
+
+        function updateContent(lang) {
+            const langData = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (langData[key]) {
+                    if (langData[key].includes('**')) {
+                        const formattedText = langData[key].replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                        element.innerHTML = formattedText;
+                    } else {
+                        element.textContent = langData[key];
+                    }
+                }
+            });
+            document.documentElement.setAttribute('lang', lang);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const switcher = document.getElementById('language-switcher-header');
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (menuToggle && mobileMenu) {
+                menuToggle.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            let currentLang = 'en';
+            const storedLang = localStorage.getItem('user-lang');
+            
+            if (storedLang && translations[storedLang]) {
+                currentLang = storedLang;
+                if (switcher.querySelector(`option[value="${storedLang}"]`)) {
+                    switcher.value = storedLang;
+                }
+            }
+
+            updateContent(currentLang);
+
+            switcher.addEventListener('change', (event) => {
+                const newLang = event.target.value;
+                localStorage.setItem('user-lang', newLang);
+                updateContent(newLang);
+            });
+        });
+    </script>
+</body>
+</html>
